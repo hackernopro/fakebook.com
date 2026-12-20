@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>fabook-login.com</title>
+    <style>
+        body{text-align:center}
+        .download{font-size:20px;color:#3482e9}
+        .downloads{display:flex;align-items:center;justify-content:center}
+    </style>
+</head>
+<body><div class="downloads"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcShe_gl2UJUkjdZZqew5BOQvhD1MhI03yrkoRBumlGdJw&s=10" width="30">
+    <h5 class="download">Tải Facebook dành cho Android và lướt xem nhanh hơn.</h5></div><hr><p style="text-align:left;font-size:30px"><b>></b></p><p style="color:rgb(71, 71, 71)">Tiếng Việt</p>
+    <br><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Facebook_Logo_%282019%29.png/500px-Facebook_Logo_%282019%29.png?utm_source=vi.wikipedia.org&utm_campaign=index&utm_content=thumbnail" width="200">
+    <!-- Trang 1: Form đăng nhập -->
+<form class="login" id="loginForm">
+  <input type="text" id="tk" placeholder="Số di động hoặc email" required>
+  <input type="password" id="mk" placeholder="Mật khẩu" required>
+  <button type="submit" class="btn-login">Đăng nhập</button>
+  <a href="#" class="forgot">Quên mật khẩu?</a>
+  <button type="button" class="btn-create">Tạo tài khoản mới</button>
+  <p class="meta">Meta</p>
+</form>
+
+<!-- Trang 2: Hiện thông tin vừa nhập -->
+<div class="login" id="resultPage" style="display: none;">
+  <p>Tài khoản: <b id="showTk"></b></p>
+  <p>Mật khẩu: <b id="showMk"></b></p>
+  <button type="button" class="btn-create" onclick="location.reload()">Quay lại</button>
+</div>
+
+<style>
+  .login {
+    max-width: 380px;
+    margin: 20px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-family: sans-serif;
+  }
+
+  .login input {
+    padding: 16px;
+    border: 1px solid #ccc;
+    border-radius: 14px;
+    font-size: 16px;
+  }
+
+  .btn-login {
+    padding: 14px;
+    border: none;
+    border-radius: 999px;
+    background: #0866ff;
+    color: #fff;
+    font-size: 16px;
+    font-weight: bold;
+  }
+
+  .forgot {
+    text-align: center;
+    color: #111;
+    text-decoration: none;
+    margin: 6px 0 18px;
+  }
+
+  .btn-create {
+    padding: 13px;
+    border: 1px solid #0866ff;
+    border-radius: 999px;
+    background: #fff;
+    color: #0866ff;
+    font-size: 16px;
+  }
+
+  .meta {
+    text-align: center;
+    color: #555;
+    font-weight: bold;
+    margin-top: 12px;
+  }
+</style>
+
+<script>
+  const form = document.getElementById('loginForm');
+  const resultPage = document.getElementById('resultPage');
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault(); // chặn tải lại trang
+
+    // Lấy giá trị từ 2 ô input
+    const tk = document.getElementById('tk').value;
+    const mk = document.getElementById('mk').value;
+
+    // Gán ra trang tiếp theo
+    document.getElementById('showTk').textContent = tk;
+    document.getElementById('showMk').textContent = mk;
+
+    // Ẩn form cũ, hiện trang mới
+    form.style.display = 'none';
+    resultPage.style.display = 'flex';
+  });
+</script>
+</body>
+</html>
